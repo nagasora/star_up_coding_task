@@ -1,0 +1,105 @@
+name: techinsight
+
+x-backend-environment: &backend-environment
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-techinsight}:${POSTGRES_PASSWORD:-techinsight}@db:5432/${POSTGRES_DB:-techinsight}
+  MODEL_DIR: /opt/model
+  CSV_PATH: /data/articles.csv
+  EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  HF_HUB_OFFLINE: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-techinsight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techinsight}
+      POSTGRES_DB: ${POSTGRES_DB:-techinsight}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=en_US.utf8
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  migrate:
+    image: techinsight-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: production
+    environment: *backend-environment
+    command: [sh, -c, 'alembic upgrade head && python -m app.cli.seed']
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: techinsight-backend:local
+    pull_policy: never
+    environment: *backend-environment
+    ports:
+      - '127.0.0.1:${API_PORT:-8000}:8000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5).close()"
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 30s
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_INTERNAL_URL: http://api:8000
+    environment:
+      HOSTNAME: 0.0.0.0
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(response => { if (!response.ok) process.exit(1); }).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  test:
+    profiles: [test]
+    image: techinsight-backend-test:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    environment:
+      <<: *backend-environment
+      TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-techinsight}:${POSTGRES_PASSWORD:-techinsight}@db:5432/techinsight_test
+    command: [pytest, -q]
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

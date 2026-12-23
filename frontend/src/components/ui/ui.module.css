@@ -1,0 +1,13 @@
+.dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--text); box-shadow: 0 16px 48px rgb(27 31 36 / 14%); overflow: auto; overflow-wrap: anywhere; }
+.wide { width: min(800px, calc(100% - 32px)); }
+.dialog::backdrop { background: rgb(27 31 36 / 38%); }
+.close { position: absolute; top: 12px; right: 12px; padding: 8px; background: transparent; border-color: transparent; }
+.error { padding: 16px; color: var(--danger); border: 1px solid var(--line); border-radius: var(--radius-control); }
+.error p { margin: 0 0 12px; }
+.error p:last-child { margin-bottom: 0; }
+.skeleton { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding: 28px 24px; border-bottom: 1px solid var(--line); }
+.skeleton span { display: block; height: 16px; background: var(--background); border-radius: 4px; }
+.skeleton div { display: grid; gap: 16px; }
+.skeleton div span:nth-child(2) { width: 85%; }
+.skeleton div span:nth-child(3) { width: 45%; }
+@media (max-width: 719px) { .dialog { padding: 36px 20px 24px; } .skeleton { grid-template-columns: 1fr; gap: 16px; padding: 24px 16px; } .skeleton > span { width: 88px; } }

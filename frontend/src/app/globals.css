@@ -1,0 +1,34 @@
+:root {
+  --background: #F4F5F3; --surface: #FFFFFF; --text: #1B1F24;
+  --secondary: #4A525B; --muted: #646C75; --line: rgb(27 31 36 / 10%);
+  --accent: #1F4E8C; --accent-dark: #173B6B; --danger: #A3342B;
+  --radius-control: 4px; --radius-card: 6px;
+  --font-body: "BIZ UDPGothic", sans-serif; --font-mono: "IBM Plex Mono", monospace;
+  color-scheme: light;
+  scrollbar-gutter: stable;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+button, input, select, textarea { font: inherit; }
+button, input, select, textarea { border: 1px solid var(--line); border-radius: var(--radius-control); }
+button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; min-height: 40px; color: var(--text); background: var(--surface); cursor: pointer; line-height: 1.6; }
+button:hover { background: var(--background); }
+button:disabled { opacity: .5; cursor: default; }
+input, select, textarea { width: 100%; min-width: 0; background: var(--surface); color: var(--text); padding: 10px 12px; }
+input, select { min-height: 44px; }
+select { text-overflow: ellipsis; }
+textarea { resize: vertical; line-height: 1.9; }
+input::placeholder { color: var(--muted); opacity: 1; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[aria-invalid="true"] { border-color: var(--danger); }
+h2 { font-size: 24px; line-height: 1.7; }
+.primary { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.danger { color: var(--surface); background: var(--danger); border-color: var(--danger); }
+.danger:hover { color: var(--danger); background: var(--surface); }
+.dangerText { color: var(--danger); }
+.classification { font: 500 13px/1.7 var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+.fieldError { color: var(--danger); font-size: 13px; margin: 8px 0 0; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skipLink { position: fixed; top: 8px; left: 8px; padding: 12px; background: var(--surface); color: var(--accent); z-index: 5; transform: translateY(-160%); }
+.skipLink:focus { transform: translateY(0); }
