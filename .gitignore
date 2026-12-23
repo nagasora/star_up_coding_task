@@ -8,3 +8,8 @@ __pycache__/
 .ruff_cache/
 node_modules/
 .next/
+*.tsbuildinfo
+frontend/coverage/
+
+# next dev が自動生成する
+frontend/AGENTS.md
