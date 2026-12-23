@@ -13,7 +13,7 @@
 | PUT | `/api/v1/articles/{id}` | 更新（全項目） | 200 |
 | DELETE | `/api/v1/articles/{id}` | 削除 | 204 |
 | GET | `/api/v1/categories` | カテゴリ一覧 | 200 |
-| GET | `/api/v1/authors` | 著者一覧 | 200 |
+| GET | `/api/v1/authors` | 著者一覧（記事のある著者だけ） | 200 |
 | GET | `/health/live` | プロセスの生存 | 200 |
 | GET | `/health/ready` | DB 接続とモデル読み込みの完了 | 200 / 503 |
 

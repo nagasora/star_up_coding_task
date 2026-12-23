@@ -44,8 +44,8 @@ PyTorch を使わないのはイメージを小さくするため。量子化版
 │   ├── migrations/            # Alembic
 │   ├── app/
 │   │   ├── main.py
-│   │   ├── core/              # 設定・DB 接続・ログ・例外
-│   │   ├── api/               # ルーターと入出力スキーマ
+│   │   ├── core/              # 設定・DB 接続・ログ・例外・入出力スキーマ
+│   │   ├── api/               # ルーターとエラー応答
 │   │   ├── services/          # 業務ロジック（トランザクション単位）
 │   │   ├── repositories/      # SQL
 │   │   ├── models/            # ORM
